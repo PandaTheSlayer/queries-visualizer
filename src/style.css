@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --editor-bg: #ffffff;
+  --editor-fg: #1e1e2e;
+  --editor-gutter: #f0f0f0;
+  --editor-selection: #b4d5fe;
+  --editor-highlight: #fff3cd;
+  --node-select: #3b82f6;
+  --node-join: #8b5cf6;
+  --node-where: #ef4444;
+  --node-group: #f59e0b;
+  --node-order: #10b981;
+  --node-table: #06b6d4;
+  --node-output: #ec4899;
+  --node-stage: #6366f1;
+  --node-default: #64748b;
+}
+
+.dark {
+  --editor-bg: #1e1e2e;
+  --editor-fg: #cdd6f4;
+  --editor-gutter: #252536;
+  --editor-selection: #44475a;
+  --editor-highlight: #49473e;
+  --node-select: #60a5fa;
+  --node-join: #a78bfa;
+  --node-where: #f87171;
+  --node-group: #fbbf24;
+  --node-order: #34d399;
+  --node-table: #22d3ee;
+  --node-output: #f472b6;
+  --node-stage: #818cf8;
+  --node-default: #94a3b8;
+}
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  display: block;
+}
+
+/* CodeMirror overrides */
+.cm-editor {
+  height: 100% !important;
+  font-size: 14px;
+}
+
+.cm-editor .cm-scroller {
+  overflow: auto;
+}
+
+.cm-highlight-mark {
+  background-color: var(--editor-highlight);
+  border-radius: 2px;
+}
+
+/* Vue Flow overrides */
+.vue-flow__minimap {
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.dark .vue-flow__minimap {
+  border-color: rgba(255,255,255,0.1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #4a4a5a;
+}
+
+/* Transitions */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+/* ---- Data Flow ---- */
+
+/* Row card statuses */
+.df-row-excluded {
+  @apply border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/30 opacity-50;
+}
+.df-row-new {
+  @apply border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30;
+}
+.df-row-merged {
+  @apply border-purple-400 dark:border-purple-700 bg-purple-50 dark:bg-purple-950/30;
+}
+
+/* Field status animations */
+.df-field-added {
+  animation: df-pulse-green 0.6s ease-out;
+  color: #10b981;
+}
+.df-field-modified {
+  animation: df-pulse-yellow 0.6s ease-out;
+  color: #f59e0b;
+}
+.df-field-highlighted {
+  background-color: rgba(59, 130, 246, 0.15);
+  border-radius: 2px;
+}
+
+@keyframes df-pulse-green {
+  0% { background-color: rgba(16, 185, 129, 0.3); }
+  100% { background-color: transparent; }
+}
+@keyframes df-pulse-yellow {
+  0% { background-color: rgba(245, 158, 11, 0.3); }
+  100% { background-color: transparent; }
+}
+
+/* Row entrance/exit transitions */
+.df-row-enter-active {
+  transition: all 0.3s ease-out;
+}
+.df-row-leave-active {
+  transition: all 0.2s ease-in;
+}
+.df-row-enter-from {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+.df-row-leave-to {
+  opacity: 0;
+  transform: translateX(12px);
+}
+.df-row-move {
+  transition: transform 0.4s ease;
+}
+
+/* Step transition */
+.df-step-transition-enter-active {
+  transition: all 0.3s ease-out;
+}
+.df-step-transition-leave-active {
+  transition: all 0.15s ease-in;
+}
+.df-step-transition-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.df-step-transition-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Stepper button */
+.df-stepper-btn {
+  @apply w-7 h-7 flex items-center justify-center rounded-md border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed;
+}
+
+/* Active step highlight */
+.df-step-active {
+  filter: brightness(1.1);
+}
+
+/* ---- Side-by-side grid layout ---- */
+
+.df-step-grid {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  gap: 0;
+  align-items: start;
+}
+
+.df-step-col {
+  min-width: 0;
+}
+
+.df-step-center {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+/* ---- SVG connection paths ---- */
+
+.df-connection-svg {
+  overflow: visible;
+}
+
+.df-conn-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: df-draw-line 500ms ease-out forwards;
+}
+
+.df-conn-filtered-out {
+  animation: df-draw-line 300ms ease-out forwards, df-line-fade 400ms ease-out 300ms forwards;
+}
+
+.df-cross-mark {
+  opacity: 0;
+  animation: df-cross-appear 200ms ease-out forwards;
+}
+
+@keyframes df-draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes df-line-fade {
+  to {
+    stroke-opacity: 0.2;
+  }
+}
+
+@keyframes df-cross-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+/* ---- Responsive: stack vertically on narrow screens ---- */
+
+@media (max-width: 768px) {
+  .df-step-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .df-step-center {
+    display: none;
+  }
+}
